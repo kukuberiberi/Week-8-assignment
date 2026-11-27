@@ -1,0 +1,49 @@
+-- ============================================================================
+-- Week 8 Assignment: MySQL Database Backup and Restore
+-- File: answer.sql
+-- Tool: mysqldump (MySQL CLI)
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- Question 1: Creating a Complete Database Backup
+-- Command:
+--   mysqldump -u root -p sales > sales_backup.sql
+--
+-- What the command does:
+--   * mysqldump: Exports MySQL database objects and data as SQL statements.
+--   * -u root: Connects to MySQL using the root user account.
+--   * -p: Prompts interactively for the root password (safer than typing it
+--     directly on the command line).
+--   * sales: Specifies the target database to back up.
+--   * > sales_backup.sql: Redirects the SQL dump output into a file named
+--     sales_backup.sql in the current working directory.
+--
+-- Why regular database backups are important:
+--   Regular backups protect against accidental data deletion or corruption,
+--   failed migrations/schema changes, hardware failure, and ransomware or
+--   security incidents. Regularly testing restores ensures you can recover data
+--   within your recovery objectives when an incident occurs.
+-- ----------------------------------------------------------------------------
+
+
+-- ----------------------------------------------------------------------------
+-- Question 2: Backing Up All Databases
+-- Command:
+--   mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- What the command does:
+--   * --all-databases (or -A): Instructs mysqldump to export every schema/
+--     database on the MySQL server, including CREATE DATABASE statements and
+--     system/application databases.
+--   * -u root -p: Authenticates as root and prompts for the password.
+--   * > all_databases_backup.sql: Saves the full server dump into
+--     all_databases_backup.sql.
+--
+-- Why backing up all databases is important before migrating:
+--   A server migration moves the entire database environment—not just one
+--   table or single app database. Exporting all databases preserves every
+--   project/application database together so nothing is overlooked, gives you a
+--   full rollback snapshot if the migration encounters issues, and helps keep
+--   related schemas consistent across the old and new servers (while still
+--   checking user grants/privileges and server configuration separately).
+-- ----------------------------------------------------------------------------
